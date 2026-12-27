@@ -1,4 +1,4 @@
-//! GritShield backend API contract.
+//! Gritton backend API contract.
 //!
 //! The backend is implemented separately; this module is the **single place**
 //! the frontend's assumptions about it live. When real API docs arrive, only
@@ -28,7 +28,7 @@ fn with_base(path: &str) -> String {
     }
 }
 
-/// API key expected by GritShield's `on_request` auth middleware.
+/// API key expected by Gritton's `on_request` auth middleware.
 ///
 /// `EventSource` cannot set request headers, so the key travels as a query
 /// parameter instead — the backend middleware should accept `?api_key=` as an
@@ -45,7 +45,7 @@ pub fn stream_url() -> String {
     }
 }
 
-/// POST one threat incident to the GritShield threat database.
+/// POST one threat incident to the Gritton threat database.
 ///
 /// Fire-and-forget from the UI's perspective: the dashboard keeps working
 /// (and the incident stays visible locally) even when the backend is down.

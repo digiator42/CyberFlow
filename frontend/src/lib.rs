@@ -1,4 +1,4 @@
-//! `examples/gritshield-soc` — GritShield SOC, a hybrid live log stream and
+//! `examples/gritton-soc` — Gritton SOC, a hybrid live log stream and
 //! privacy-preserving client-side threat analysis console.
 //!
 //! One codebase exercising Velo features end-to-end:
@@ -14,7 +14,7 @@
 //! - threat cards + auto-dismissing toast stack, metrics bar with SVG
 //!   sparkline
 //!
-//! Backend endpoints are stubbed in [`api`] pending GritShield API docs.
+//! Backend endpoints are stubbed in [`api`] pending Gritton API docs.
 
 use velo::prelude::*;
 use wasm_bindgen::prelude::wasm_bindgen;

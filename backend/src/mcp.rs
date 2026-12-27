@@ -1,7 +1,7 @@
-use gritshield::mcp::prompt::McpPromptMessage;
-use gritshield::mcp_prompt;
-use gritshield::mcp_tool;
-use gritshield::routing::engine::RequestContext;
+use gritton::mcp::prompt::McpPromptMessage;
+use gritton::mcp_prompt;
+use gritton::mcp_tool;
+use gritton::routing::RequestContext;
 use serde::Deserialize;
 use serde_json::{json, Value};
 

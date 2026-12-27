@@ -124,7 +124,7 @@ fn apply(app: &AppState, origin: &str, events: Vec<LogEvent>, hits: Vec<RuleHit>
     }
 }
 
-/// Push a threat into the panel, flash a toast, and sync it to GritShield.
+/// Push a threat into the panel, flash a toast, and sync it to Gritton.
 fn raise_threat(app: &AppState, threat: Threat) {
     // Side panel — newest first, capped.
     app.threats.with_mut(|v| {

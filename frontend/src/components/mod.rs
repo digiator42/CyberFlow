@@ -1,4 +1,4 @@
-//! Presentational + stateful components for the GritShield console.
+//! Presentational + stateful components for the Gritton console.
 //!
 //! Each is annotated with `#[component]`, which synthesises a `<Name>Props`
 //! struct per parameter. Shared state is never threaded as props — components

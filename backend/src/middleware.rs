@@ -2,11 +2,11 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use async_trait::async_trait;
-use gritshield::http::request::HttpMethod;
-use gritshield::http::response::Response;
-use gritshield::middleware::{Middleware, MiddlewareResult};
-use gritshield::prelude::RequestContext;
-use gritshield::security::rate_limit::RateLimiter;
+use gritton::http::request::HttpMethod;
+use gritton::http::response::Response;
+use gritton::middleware::{Middleware, MiddlewareResult};
+use gritton::prelude::RequestContext;
+use gritton::security::rate_limit::RateLimiter;
 use serde_json::json;
 
 use crate::state::AppState;
@@ -109,7 +109,7 @@ impl Middleware for BodyLimitMiddleware {
     }
 }
 
-/// Sliding-window per-IP request limiter backed by GritShield's `RateLimiter`.
+/// Sliding-window per-IP request limiter backed by Gritton's `RateLimiter`.
 /// `SSE` connects and MCP traffic count against the same bucket.
 pub struct RateLimitMdlw {
     limiter: RateLimiter,

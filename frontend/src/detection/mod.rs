@@ -2,11 +2,11 @@
 //!
 //! Runs entirely in the browser (later: inside a Web Worker) so raw log data
 //! never leaves the machine. Only the [`crate::state::Threat] incidents it
-//! produces are synced back to GritShield.
+//! produces are synced back to Gritton.
 //!
 //! Everything in this module is pure `std` Rust — no `web-sys`, no signals —
 //! so it compiles and tests natively on the host (`cargo test -p
-//! gritshield-soc`).
+//! gritton-soc`).
 
 pub mod entropy;
 pub mod rate;
@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::state::LogEvent;
 
-/// How bad a finding is. Serialized to the GritShield threat database.
+/// How bad a finding is. Serialized to the Gritton threat database.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Severity {

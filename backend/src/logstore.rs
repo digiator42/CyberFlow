@@ -2,7 +2,7 @@ use std::collections::VecDeque;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use gritshield::http::SseStream;
+use gritton::http::SseStream;
 use tokio::sync::Mutex;
 
 use crate::types::LogEvent;

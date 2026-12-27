@@ -21,7 +21,7 @@ pub fn TopBar() -> DomNode {
         <header class="topbar">
             <div class="brand">
                 <span class="brand-mark">"⌖"</span>
-                <span class="brand-name">"GRITSHIELD"</span>
+                <span class="brand-name">"Gritton"</span>
                 <span class="brand-sub">"SOC"</span>
             </div>
 

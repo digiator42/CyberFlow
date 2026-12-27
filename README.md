@@ -1,7 +1,7 @@
-# CyberFlow — GritShield SOC
+# CyberFlow — Gritton SOC
 
 A hybrid **log aggregation + SOC threat-intelligence** service. A Rust backend
-(GritShield + SeaORM/SQLite) streams logs to a WASM/Velo live console where
+(Gritton + SeaORM/SQLite) streams logs to a WASM/Velo live console where
 detection runs **client-side**, and confirmed threats are reported back and
 persisted server-side. A built-in **MCP surface** exposes the threat intel to
 agents and assistants.
@@ -12,7 +12,7 @@ agents and assistants.
    │  client-side detection   ── POST /api/v1/threats
    │  raw events              ── POST /api/v1/logs
    ▼
- GritShield backend (@ 127.0.0.1:8010)
+ Gritton backend (@ 127.0.0.1:8010)
    ├─ 10k ring buffer + SSE fan-out
    ├─ SQLite persistence (threats, ip_blacklist)
    └─ MCP tools/prompts       ── POST /mcp
@@ -22,7 +22,7 @@ agents and assistants.
 
 | Path            | What it is                                              |
 |-----------------|---------------------------------------------------------|
-| `backend/`      | GritShield + SeaORM backend (ingestion, SSE, threats)   |
+| `backend/`      | Gritton + SeaORM backend (ingestion, SSE, threats)   |
 | `frontend/`     | Velo/WASM console (live tail, drop-zone ingest, detections) |
 | `docs/api.md`   | Full API contract for the frontend & integrations       |
 | `backend/scripts/submit-logs.ps1` | Demo script to push sample logs        |
@@ -125,5 +125,5 @@ MCP tooling:
    (`1791516829135.0`) — compare numerically, never with `===`.
 3. `event` is always `log`; keep-alive arrives as SSE comment frames.
 
-Built with [GritShield](https://github.com/digiator42/GritShield) (v0.3.1,
+Built with [Gritton](https://github.com/digiator42/Gritton) (v0.3.1,
 path dep) and [Velo](https://github.com/digiator42/Velo).

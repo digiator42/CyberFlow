@@ -1,6 +1,6 @@
 # Logs-SOC Backend — API contract for the frontend
 
-Backend lives in `backend/` (GritShield + SeaORM/SQLite). Default address:
+Backend lives in `backend/` (Gritton + SeaORM/SQLite). Default address:
 `http://127.0.0.1:8010`. All JSON bodies use `Content-Type: application/json`.
 
 Any deviations from the contract already sketched in `src/api.rs` are marked

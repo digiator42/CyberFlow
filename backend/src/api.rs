@@ -1,5 +1,5 @@
-use gritshield::http::SseStream;
-use gritshield::prelude::{RequestContext, Response};
+use gritton::http::SseStream;
+use gritton::prelude::{RequestContext, Response};
 use serde_json::{json, Value};
 
 use crate::db;

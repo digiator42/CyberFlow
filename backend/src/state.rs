@@ -5,7 +5,7 @@ use sea_orm::DatabaseConnection;
 
 use crate::logstore::LogStore;
 
-/// Application-wide shared state, registered once into the GritShield DI
+/// Application-wide shared state, registered once into the Gritton DI
 /// container (`AutoWire::component(AppState)`) and resolved on demand by
 /// handlers, middlewares and MCP tools via [`resolve`].
 #[derive(Clone)]
@@ -22,7 +22,7 @@ pub struct AppState {
 
 /// Resolve the registered application state from the global container.
 pub fn resolve() -> Arc<AppState> {
-    use gritshield::core::ioc::CONTEXT;
+    use gritton::core::ioc::CONTEXT;
     CONTEXT
         .resolve::<AppState>()
         .expect("AppState was not registered; this must be the first boot step")

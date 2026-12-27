@@ -11,9 +11,9 @@ mod types;
 use std::sync::Arc;
 use std::time::Duration;
 
-use gritshield::core::logger::LogLevel;
-use gritshield::database::db::{DbConfig, DbManager};
-use gritshield::prelude::*;
+use gritton::core::logger::LogLevel;
+use gritton::database::db::{DbConfig, DbManager};
+use gritton::prelude::*;
 
 use crate::logstore::LogStore;
 use crate::middleware::{
@@ -53,13 +53,13 @@ async fn main() {
         api_key,
         blacklist: Default::default(),
     });
-    gritshield::core::ioc::AutoWire::component((*app_state).clone());
+    gritton::core::ioc::AutoWire::component((*app_state).clone());
 
     // --- Router with the SOC middleware chain (request phase runs in order) ---
     let router = Router::new()
         .mount_logger(LogLevel::Debug)
         .mount_db(shared_db)
-        .add_middleware(gritshield::middleware::CorsMiddleware::new(vec![
+        .add_middleware(gritton::middleware::CorsMiddleware::new(vec![
             "*".to_string(),
         ]))
         .add_middleware(ApiKeyMiddleware::new(app_state.clone()))

@@ -1,4 +1,4 @@
-//! SSE client: bridges GritShield's live log stream into reactive state.
+//! SSE client: bridges Gritton's live log stream into reactive state.
 //!
 //! Wraps `web_sys::EventSource` — the browser handles automatic reconnection
 //! backoff natively, so this module only tracks connection status and forwards

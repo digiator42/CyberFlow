@@ -1,4 +1,4 @@
-//! Reactive application state for the GritShield SOC console.
+//! Reactive application state for the Gritton SOC console.
 //!
 //! One [`AppState`] value holds every signal the dashboard reads or writes.
 //! It is provided once via `provide!` in `run_app` and pulled out of context
@@ -50,7 +50,7 @@ pub const TOAST_KEEP: usize = 5;
 pub const TOAST_TTL_MS: u32 = 6_000;
 
 // ---------------------------------------------------------------------------
-// Wire format — what GritShield's SSE stream POSTs to us
+// Wire format — what Gritton's SSE stream POSTs to us
 // ---------------------------------------------------------------------------
 
 /// A single log event as delivered by `GET /api/v1/stream`.
@@ -75,7 +75,7 @@ pub struct LogEvent {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Mode {
-    /// Server-driven: SSE stream from GritShield.
+    /// Server-driven: SSE stream from Gritton.
     Live,
     /// Client-driven: local drag & drop file analysis.
     Local,

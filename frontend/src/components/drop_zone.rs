@@ -67,7 +67,7 @@ pub fn DropZone() -> DomNode {
                 <span class="conn-text">{ conn_label }</span>
                 <code class="endpoint">{ endpoint }</code>
                 <p class="stream-hint">
-                    "Live mode streams from GritShield. Switch to LOCAL FILE ANALYSIS to inspect captured log files offline."
+                    "Live mode streams from Gritton. Switch to LOCAL FILE ANALYSIS to inspect captured log files offline."
                 </p>
             </div>
 
