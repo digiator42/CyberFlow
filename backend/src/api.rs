@@ -34,7 +34,7 @@ pub async fn post_logs(ctx: RequestContext) -> Response {
     let st = state::resolve();
 
     let body: Value = match ctx.json_body().await {
-        Some(v) => v,
+        Some(v) => v.into_value(),
         None => return Response::json_bad_request(&json!({"error": "invalid_json"})),
     };
 
@@ -147,7 +147,7 @@ pub async fn post_threat(ctx: RequestContext) -> Response {
     let st = state::resolve();
 
     let body: Value = match ctx.json_body().await {
-        Some(v) => v,
+        Some(v) => v.into_value(),
         None => return Response::json_bad_request(&json!({"error": "invalid_json"})),
     };
 
