@@ -33,7 +33,7 @@ impl Middleware for ApiKeyMiddleware {
         if let Some(expected) = &self.expected {
             let provided = ctx
                 .header("x-api-key")
-                .map(ToOwned::to_owned)
+                .map(|v| v.as_str().to_owned())
                 .or_else(|| ctx.query_param("api_key").map(ToOwned::to_owned))
                 .unwrap_or_default();
 
