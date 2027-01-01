@@ -1,7 +1,7 @@
 use gritton::mcp::prompt::McpPromptMessage;
 use gritton::mcp_prompt;
 use gritton::mcp_tool;
-use gritton::routing::RequestContext;
+use gritton::routing::AppContext;
 use serde::Deserialize;
 use serde_json::{json, Value};
 
@@ -36,7 +36,7 @@ pub struct ThreatsArgs {
     }"#,
 )]
 pub async fn get_active_threats(
-    _ctx: &RequestContext,
+    _ctx: &AppContext,
     args: ThreatsArgs,
 ) -> Result<Value, String> {
     let st = state::resolve();
@@ -88,7 +88,7 @@ pub struct BlacklistArgs {
         "required": ["ip"]
     }"#,
 )]
-pub async fn add_ip_blacklist(_ctx: &RequestContext, args: BlacklistArgs) -> Result<Value, String> {
+pub async fn add_ip_blacklist(_ctx: &AppContext, args: BlacklistArgs) -> Result<Value, String> {
     let st = state::resolve();
     let ip = args.ip.trim().to_string();
     if ip.is_empty() {

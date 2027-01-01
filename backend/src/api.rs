@@ -1,5 +1,5 @@
 use gritton::http::SseStream;
-use gritton::prelude::{RequestContext, Response};
+use gritton::prelude::{AppContext, Response};
 use serde_json::{json, Value};
 
 use crate::db;
@@ -7,7 +7,7 @@ use crate::state;
 use crate::types::{now_ms_f64, IngestRequest, LogEvent, ThreatInput};
 
 /// `GET /health` — liveness plus a peek at the pipeline buffers.
-pub async fn health(_ctx: RequestContext) -> Response {
+pub async fn health(_ctx: AppContext) -> Response {
     let st = state::resolve();
     let (history_len, stream_count, received_total, attached_total) = st.store.stats().await;
 
@@ -30,7 +30,7 @@ pub async fn health(_ctx: RequestContext) -> Response {
 /// `POST /api/v1/logs` — accept a single `LogEvent` or `{ "events": [...] }`,
 /// normalize each event, push it into the ring buffer and broadcast it to every
 /// attached SSE stream.
-pub async fn post_logs(ctx: RequestContext) -> Response {
+pub async fn post_logs(ctx: AppContext) -> Response {
     let st = state::resolve();
 
     let body: Value = match ctx.json_body().await {
@@ -99,7 +99,7 @@ pub async fn post_logs(ctx: RequestContext) -> Response {
 /// * `since`   — only replay events with `ts >=` this epoch-ms value.
 /// * `api_key` — accepted when `SOC_API_KEY` is configured (EventSource cannot
 ///   set the `X-API-Key` header).
-pub async fn stream(ctx: RequestContext) -> Response {
+pub async fn stream(ctx: AppContext) -> Response {
     let st = state::resolve();
 
     let limit = ctx
@@ -143,7 +143,7 @@ pub async fn stream(ctx: RequestContext) -> Response {
 ///   "origin": "detector"
 /// }
 /// ```
-pub async fn post_threat(ctx: RequestContext) -> Response {
+pub async fn post_threat(ctx: AppContext) -> Response {
     let st = state::resolve();
 
     let body: Value = match ctx.json_body().await {

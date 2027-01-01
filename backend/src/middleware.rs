@@ -5,7 +5,7 @@ use async_trait::async_trait;
 use gritton::http::request::HttpMethod;
 use gritton::http::response::Response;
 use gritton::middleware::{Middleware, MiddlewareResult};
-use gritton::prelude::RequestContext;
+use gritton::prelude::AppContext;
 use gritton::security::rate_limit::RateLimiter;
 use serde_json::json;
 
@@ -29,7 +29,7 @@ impl ApiKeyMiddleware {
 
 #[async_trait]
 impl Middleware for ApiKeyMiddleware {
-    async fn on_request(&self, ctx: &mut RequestContext) -> MiddlewareResult {
+    async fn on_request(&self, ctx: &mut AppContext) -> MiddlewareResult {
         if let Some(expected) = &self.expected {
             let provided = ctx
                 .header("x-api-key")
@@ -64,7 +64,7 @@ impl IpBlacklistMiddleware {
 
 #[async_trait]
 impl Middleware for IpBlacklistMiddleware {
-    async fn on_request(&self, ctx: &mut RequestContext) -> MiddlewareResult {
+    async fn on_request(&self, ctx: &mut AppContext) -> MiddlewareResult {
         let ip = ctx.resolve_client_ip();
         let blocked = self
             .blacklist
@@ -97,7 +97,7 @@ impl BodyLimitMiddleware {
 
 #[async_trait]
 impl Middleware for BodyLimitMiddleware {
-    async fn on_request(&self, ctx: &mut RequestContext) -> MiddlewareResult {
+    async fn on_request(&self, ctx: &mut AppContext) -> MiddlewareResult {
         if ctx.req.method != HttpMethod::GET && ctx.raw_body.len() > self.max_bytes {
             let mut res =
                 Response::json_unauthorized(&json!({"error": "payload_too_large", "max": self.max_bytes}));
@@ -125,7 +125,7 @@ impl RateLimitMdlw {
 
 #[async_trait]
 impl Middleware for RateLimitMdlw {
-    async fn on_request(&self, ctx: &mut RequestContext) -> MiddlewareResult {
+    async fn on_request(&self, ctx: &mut AppContext) -> MiddlewareResult {
         let ip = ctx.resolve_client_ip();
         if self.limiter.is_allowed(ip) {
             MiddlewareResult::Next(None)
@@ -152,11 +152,11 @@ impl HttpSecurityMiddleware {
 
 #[async_trait]
 impl Middleware for HttpSecurityMiddleware {
-    async fn on_request(&self, _ctx: &mut RequestContext) -> MiddlewareResult {
+    async fn on_request(&self, _ctx: &mut AppContext) -> MiddlewareResult {
         MiddlewareResult::Next(None)
     }
 
-    async fn on_response(&self, ctx: &RequestContext, res: &mut Response) {
+    async fn on_response(&self, ctx: &AppContext, res: &mut Response) {
         push_header(res, "X-Content-Type-Options", "nosniff");
         push_header(res, "X-Frame-Options", "DENY");
         push_header(res, "Referrer-Policy", "no-referrer");
